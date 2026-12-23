@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (gitignored) or set each value per terminal with $env:TF_VAR_<name>.
+# A terraform.tfvars file takes priority over TF_VAR_ environment variables.
+
+yourname          = "yourname"                 # lowercase, no spaces
+location          = "centralus"
+budget_amount     = 200
+budget_start_date = "2026-12-01T00:00:00Z"     # first day of the current month
+
+# alert_email is NOT set here. Per terminal:
+#   $env:TF_VAR_alert_email = "you@example.com"

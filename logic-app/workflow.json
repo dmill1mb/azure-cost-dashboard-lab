@@ -1,0 +1,54 @@
+{
+    "definition": {
+        "metadata": {
+            "notes": {}
+        },
+        "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+        "contentVersion": "1.0.0.0",
+        "triggers": {
+            "When_an_HTTP_request_is_received": {
+                "type": "Request",
+                "kind": "Http"
+            }
+        },
+        "actions": {
+            "Send_email_(V2)": {
+                "type": "ApiConnection",
+                "inputs": {
+                    "host": {
+                        "connection": {
+                            "name": "@parameters('$connections')['gmail']['connectionId']"
+                        }
+                    },
+                    "method": "post",
+                    "body": {
+                        "To": "<your-email>",
+                        "Subject": "Azure Cost Alert: Budget Threshold Reached",
+                        "Body": "<p class=\"editor-paragraph\">Budget:@{triggerBody()?['data']?['alertContext']?['AlertData']?['BudgetName']}</p><p class=\"editor-paragraph\">Alert at:@{triggerBody()?['data']?['alertContext']?['AlertData']?['NotificationThresholdAmount']}<br>Spent so far:@{triggerBody()?['data']?['alertContext']?['AlertData']?['SpentAmount']}</p><p class=\"editor-paragraph\">Forecast for the month: @{triggerBody()?['data']?['alertContext']?['AlertData']?['ForecastedTotalForPeriod']}</p><p class=\"editor-paragraph\">Alert type:@{triggerBody()?['data']?['alertContext']?['AlertData']?['ThresholdType']}</p><p class=\"editor-paragraph\">Fired at (UTC):@{triggerBody()?['data']?['essentials']?['firedDateTime']}</p>"
+                    },
+                    "path": "/v2/Mail"
+                },
+                "runAfter": {}
+            }
+        },
+        "parameters": {
+            "$connections": {
+                "type": "Object",
+                "defaultValue": {}
+            }
+        }
+    },
+    "parameters": {
+        "$connections": {
+            "type": "Object",
+            "value": {
+                "gmail": {
+                    "id": "/subscriptions/<subscription-id>/providers/Microsoft.Web/locations/centralus/managedApis/gmail",
+                    "connectionId": "/subscriptions/<subscription-id>/resourceGroups/rg-cost-dashboard-<yourname>/providers/Microsoft.Web/connections/gmail",
+                    "connectionName": "gmail",
+                    "connectionProperties": {}
+                }
+            }
+        }
+    }
+}

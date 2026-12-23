@@ -1,0 +1,18 @@
+# Terraform working files and state (state holds your email in plain text)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Real variable files. The .example file is safe to publish.
+*.tfvars
+!*.tfvars.example
+*.tfvars.json
+
+# Secrets and keys
+*.env
+*.pem
+*.key

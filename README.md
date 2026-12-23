@@ -39,6 +39,8 @@ Cost Management Query API ------------------------+--> Azure Workbook
 2. **Cost per day (this month):** the same API with daily granularity, shown as a bar chart.
 3. **Recent changes (who did what):** a KQL query on `AzureActivity` for successful writes and deletes in the last 7 days.
 
+The queries behind each tile are in [`workbook/queries.md`](workbook/queries.md).
+
 ## Alerts
 
 ![Budget thresholds](screenshots/02-budget.png)
